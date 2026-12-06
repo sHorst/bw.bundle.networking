@@ -18,6 +18,9 @@ iface ${interface} inet dhcp
 % if config.get('ip_addresses', []):
 iface ${interface} ${config.get('type', "inet static")}
   address ${node.metadata['interfaces'][interface]['ip_addresses_prefix'][0]}
+    % if 'dns_nameservers' in node.metadata['interfaces'][interface]:
+  dns-nameservers ${' '.join(node.metadata['interfaces'][interface]['dns_nameservers'])}
+    % endif
     % if 'gateway' in node.metadata['interfaces'][interface]:
   gateway ${node.metadata['interfaces'][interface]['gateway']}
     % endif
@@ -39,6 +42,9 @@ iface ${interface} ${config.get('ipv6_type', 'inet6 static')}
   netmask ${node.metadata['interfaces'][interface].get('ipv6_netmask', "64")}
       % if 'ipv6_gateway' in node.metadata['interfaces'][interface]:
   gateway ${node.metadata['interfaces'][interface]['ipv6_gateway']}
+      % endif
+      % if 'ipv6_dns_nameservers' in node.metadata['interfaces'][interface]:
+  dns-nameservers ${' '.join(node.metadata['interfaces'][interface]['ipv6_dns_nameservers'])}
       % endif
 % for ip6_option in config.get('ipv6_options', []):
   ${ip6_option}
